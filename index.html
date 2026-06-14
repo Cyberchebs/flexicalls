@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>API Calls project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Post Manager</h1>
+        <p class="subtitle">Learning API calls — GET, POST, PUT, DELETE with <code>fetch()</code></p>
+      </div>
+      <span class="api-badge">JSONPlaceholder API</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- METHOD LEGEND -->
+    <section class="legend">
+      <div class="method-tag get">GET</div>
+      <div class="method-tag post">POST</div>
+      <div class="method-tag put">PUT</div>
+      <div class="method-tag delete">DELETE</div>
+      <div class="method-tag fetch">FETCH</div>
+    </section>
+
+    <!-- RESPONSE CONSOLE -->
+    <section class="console-section">
+      <div class="console-header">
+        <span class="console-dot red"></span>
+        <span class="console-dot yellow"></span>
+        <span class="console-dot green"></span>
+        <span class="console-title">Response Console</span>
+        <button id="clear-console" class="clear-btn">Clear</button>
+      </div>
+      <pre id="console-output">// Responses from the API will appear here...</pre>
+    </section>
+
+    <div class="grid">
+
+      <!-- GET ALL -->
+      <div class="card">
+        <div class="card-method-label get">GET</div>
+        <h2>Fetch all posts</h2>
+        <p>Sends a <strong>GET</strong> request to retrieve a list of posts from the server. No body is sent.</p>
+        <pre class="code-block">fetch('/posts')
+  .then(res => res.json())
+  .then(data => console.log(data))</pre>
+        <button class="btn get" onclick="getAllPosts()">Run GET /posts</button>
+      </div>
+
+      <!-- GET ONE -->
+      <div class="card">
+        <div class="card-method-label get">GET</div>
+        <h2>Fetch one post</h2>
+        <p>Sends a <strong>GET</strong> request with a specific ID in the URL to fetch a single post.</p>
+        <div class="input-row">
+          <label for="get-id">Post ID (1–100)</label>
+          <input type="number" id="get-id" value="1" min="1" max="100" />
+        </div>
+        <pre class="code-block">fetch('/posts/{id}')
+  .then(res => res.json())
+  .then(data => console.log(data))</pre>
+        <button class="btn get" onclick="getOnePost()">Run GET /posts/:id</button>
+      </div>
+
+      <!-- POST -->
+      <div class="card">
+        <div class="card-method-label post">POST</div>
+        <h2>Create a post</h2>
+        <p>Sends a <strong>POST</strong> request with a JSON body to create a new resource on the server.</p>
+        <div class="input-row">
+          <label for="post-title">Title</label>
+          <input type="text" id="post-title" placeholder="My new post" />
+        </div>
+        <div class="input-row">
+          <label for="post-body">Body</label>
+          <textarea id="post-body" rows="2" placeholder="Post content..."></textarea>
+        </div>
+        <pre class="code-block">fetch('/posts', {
+  method: 'POST',
+  body: JSON.stringify({title, body}),
+  headers: {'Content-Type': 'application/json'}
+})</pre>
+        <button class="btn post" onclick="createPost()">Run POST /posts</button>
+      </div>
+
+      <!-- PUT -->
+      <div class="card">
+        <div class="card-method-label put">PUT</div>
+        <h2>Update a post</h2>
+        <p>Sends a <strong>PUT</strong> request to fully replace an existing post. Requires the post ID and new data.</p>
+        <div class="input-row">
+          <label for="put-id">Post ID (1–100)</label>
+          <input type="number" id="put-id" value="1" min="1" max="100" />
+        </div>
+        <div class="input-row">
+          <label for="put-title">New title</label>
+          <input type="text" id="put-title" placeholder="Updated title" />
+        </div>
+        <pre class="code-block">fetch('/posts/{id}', {
+  method: 'PUT',
+  body: JSON.stringify({title}),
+  headers: {'Content-Type': 'application/json'}
+})</pre>
+        <button class="btn put" onclick="updatePost()">Run PUT /posts/:id</button>
+      </div>
+
+      /////delete
+      <div class="card">
+        <div class="card-method-label delete">DELETE</div>
+        <h2>Delete a post</h2>
+        <p>Sends a <strong>DELETE</strong> request with the post ID in the URL. No body is needed. Server removes the resource.</p>
+        <div class="input-row">
+          <label for="delete-id">Post ID (1–100)</label>
+          <input type="number" id="delete-id" value="1" min="1" max="100" />
+        </div>
+        <pre class="code-block">fetch('/posts/{id}', {
+  method: 'DELETE'
+})</pre>
+        <button class="btn delete" onclick="deletePost()">Run DELETE /posts/:id</button>
+      </div>
+
+      <!-- FETCH EXPLAINED -->
+      <div class="card card-info">
+        <div class="card-method-label fetch">FETCH</div>
+        <h2>What is <code>fetch()</code>?</h2>
+        <p><code>fetch()</code> is the browser's built-in function for making HTTP requests. It always returns a <strong>Promise</strong>.</p>
+        <ul>
+          <li><strong>Step 1</strong> — Call <code>fetch(url, options)</code></li>
+          <li><strong>Step 2</strong> — Await the Response object</li>
+          <li><strong>Step 3</strong> — Call <code>.json()</code> to parse the body</li>
+          <li><strong>Step 4</strong> — Use the data</li>
+        </ul>
+        <pre class="code-block">const res = await fetch(url, {
+  method: 'POST',          // GET, POST, PUT, DELETE
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(data) // only for POST / PUT
+})</pre>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

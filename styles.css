@@ -1,0 +1,244 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22263a;
+  --border: #2e3349;
+  --text: #e8eaf0;
+  --muted: #8b90a7;
+  --mono: 'Courier New', Courier, monospace;
+
+  --get:    #3ecf8e;
+  --get-bg: rgba(62, 207, 142, 0.1);
+  --post:   #60a5fa;
+  --post-bg: rgba(96, 165, 250, 0.1);
+  --put:    #f59e0b;
+  --put-bg: rgba(245, 158, 11, 0.1);
+  --delete: #f87171;
+  --delete-bg: rgba(248, 113, 113, 0.1);
+  --fetch:  #a78bfa;
+  --fetch-bg: rgba(167, 139, 250, 0.1);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.subtitle code {
+  font-family: var(--mono);
+  color: var(--fetch);
+  font-size: 12px;
+}
+.api-badge {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.legend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.method-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.method-tag.get    { color: var(--get);    border-color: var(--get);    background: var(--get-bg); }
+.method-tag.post   { color: var(--post);   border-color: var(--post);   background: var(--post-bg); }
+.method-tag.put    { color: var(--put);    border-color: var(--put);    background: var(--put-bg); }
+.method-tag.delete { color: var(--delete); border-color: var(--delete); background: var(--delete-bg); }
+.method-tag.fetch  { color: var(--fetch);  border-color: var(--fetch);  background: var(--fetch-bg); }
+.console-section {
+  background: #0a0c13;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.console-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.console-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.console-dot.red    { background: #ff5f57; }
+.console-dot.yellow { background: #febc2e; }
+.console-dot.green  { background: var(--get); }
+.console-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+  flex: 1;
+}
+.clear-btn {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.clear-btn:hover { color: var(--text); }
+#console-output {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #a0f0b0;
+  padding: 1rem 1.25rem;
+  min-height: 120px;
+  max-height: 260px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.7;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-info { border-color: rgba(167, 139, 250, 0.3); }
+.card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+.card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.card ul { font-size: 13px; color: var(--muted); padding-left: 1.2rem; display: flex; flex-direction: column; gap: 4px; }
+.card ul li strong { color: var(--text); }
+
+.card-method-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  width: fit-content;
+}
+.card-method-label.get    { color: var(--get);    background: var(--get-bg); }
+.card-method-label.post   { color: var(--post);   background: var(--post-bg); }
+.card-method-label.put    { color: var(--put);    background: var(--put-bg); }
+.card-method-label.delete { color: var(--delete); background: var(--delete-bg); }
+.card-method-label.fetch  { color: var(--fetch);  background: var(--fetch-bg); }
+.code-block {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: #0a0c13;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #7dd3fc;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  flex: 1;
+}
+.input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.input-row label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.input-row input,
+.input-row textarea {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 8px 10px;
+  outline: none;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+.input-row input:focus,
+.input-row textarea:focus {
+  border-color: var(--muted);
+}
+
+/* BUTTONS */
+.btn {
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--mono);
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  margin-top: auto;
+}
+.btn:hover { opacity: 0.85; }
+.btn:active { transform: scale(0.98); }
+.btn.get    { color: var(--get);    border-color: var(--get);    background: var(--get-bg); }
+.btn.post   { color: var(--post);   border-color: var(--post);   background: var(--post-bg); }
+.btn.put    { color: var(--put);    border-color: var(--put);    background: var(--put-bg); }
+.btn.delete { color: var(--delete); border-color: var(--delete); background: var(--delete-bg); }
+
+/* SCROLLBAR */
+#console-output::-webkit-scrollbar { width: 6px; }
+#console-output::-webkit-scrollbar-track { background: transparent; }
+#console-output::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
