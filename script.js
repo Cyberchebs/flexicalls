@@ -34,12 +34,7 @@ document.getElementById('clear-console').addEventListener('click', () => {
 });
 
 
-// ============================================================
-//  1. GET — Fetch all posts
-//     Method:  GET
-//     URL:     /posts
-//     Body:    none
-// ============================================================
+
 async function getAllPosts() {
   try {
     // fetch() with no options defaults to GET
@@ -60,12 +55,6 @@ async function getAllPosts() {
 }
 
 
-// ============================================================
-//  2. GET — Fetch a single post by ID
-//     Method:  GET
-//     URL:     /posts/:id
-//     Body:    none
-// ============================================================
 async function getOnePost() {
   const id = document.getElementById('get-id').value || 1;
 
@@ -85,13 +74,7 @@ async function getOnePost() {
 }
 
 
-// ============================================================
-//  3. POST — Create a new post
-//     Method:  POST
-//     URL:     /posts
-//     Body:    JSON with title, body, userId
-//     Headers: Content-Type must be set to application/json
-// ============================================================
+
 async function createPost() {
   const title = document.getElementById('post-title').value || 'My new post';
   const body  = document.getElementById('post-body').value  || 'Post content here.';
@@ -121,13 +104,7 @@ async function createPost() {
 }
 
 
-// ============================================================
-//  4. PUT — Update (replace) an existing post
-//     Method:  PUT
-//     URL:     /posts/:id
-//     Body:    JSON with the full updated resource
-//     Note:    PUT replaces the whole resource (vs PATCH which is partial)
-// ============================================================
+
 async function updatePost() {
   const id    = document.getElementById('put-id').value    || 1;
   const title = document.getElementById('put-title').value || 'Updated post title';
@@ -158,13 +135,7 @@ async function updatePost() {
 }
 
 
-// ============================================================
-//  5. DELETE — Remove a post by ID
-//     Method:  DELETE
-//     URL:     /posts/:id
-//     Body:    none
-//     Note:    Server returns 200 with an empty object {} on success
-// ============================================================
+
 async function deletePost() {
   const id = document.getElementById('delete-id').value || 1;
 
@@ -175,7 +146,6 @@ async function deletePost() {
 
     if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
 
-    // DELETE usually returns an empty body; parse it anyway
     const result = await response.json();
 
     log(`DELETE — post #${id} removed (status ${response.status})`, 'DELETE', {

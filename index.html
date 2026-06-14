@@ -12,15 +12,13 @@
     <div class="header-inner">
       <div>
         <h1>Post Manager</h1>
-        <p class="subtitle">Learning API calls — GET, POST, PUT, DELETE with <code>fetch()</code></p>
+        <p class="subtitle">hi im chebem and i Learnt API calls — GET, POST, PUT, DELETE with <code>fetch()</code></p>
       </div>
       <span class="api-badge">JSONPlaceholder API</span>
     </div>
   </header>
 
   <main>
-
-    <!-- METHOD LEGEND -->
     <section class="legend">
       <div class="method-tag get">GET</div>
       <div class="method-tag post">POST</div>
@@ -49,8 +47,8 @@
         <h2>Fetch all posts</h2>
         <p>Sends a <strong>GET</strong> request to retrieve a list of posts from the server. No body is sent.</p>
         <pre class="code-block">fetch('/posts')
-  .then(res => res.json())
-  .then(data => console.log(data))</pre>
+            .then(res => res.json())
+            .then(data => console.log(data))</pre>
         <button class="btn get" onclick="getAllPosts()">Run GET /posts</button>
       </div>
 
